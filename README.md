@@ -25,16 +25,31 @@ A publicação Sites é privada. O domínio geometral.pt não foi alterado. Nave
 
 Build de produção e TypeScript concluídos. Lint dos ficheiros da aplicação sem erros. O lint global do starter apresenta ocorrências nos componentes Shadcn fornecidos; não foram alterados componentes de terceiros não usados. A instalação reportou 11 avisos de dependências (1 baixo, 2 moderados, 8 altos); não foi aplicada atualização forçada do starter.
 
-## Simulador de cores
+## Simulador de cores automático
 
-- `components/paint-simulator.tsx`: captura via input de câmara ou fotografia local; edição por polígonos e exportação JPEG com legenda de cores.
-- `lib/paint.ts`: validação de assinatura JPG/PNG/WebP, validação de contornos, recoloração baseada na luminância original e texto de orçamento.
-- Até 12 MB, 40 MP de origem, redimensionamento para 1600 píxeis no lado maior; até 8 paredes e 30 pontos por parede.
-- Seleção manual, sem IA ou deteção automática. Contorne paredes deixando móveis, portas e janelas fora da seleção. As cores são aproximadas, não referências de fabricante.
-- A imagem fica em memória no navegador; não há upload, armazenamento, telemetria de fotografias ou chamada a serviço de IA. Trocar de fotografia ou recarregar a página elimina a edição. A exportação por canvas não copia metadados EXIF.
-- Cada parede tem cor independente, com paleta ou seletor livre. Comparação original/resultado. Navegação de marcação por teclado: setas, Shift, Enter, Backspace e Escape.
-- Exportação JPEG pronta antes do gesto de partilha, para respeitar a ativação transitória exigida pela Web Share API. Partilha nativa exige escolha da aplicação e destinatário. Nunca se declara entrega de mensagem.
-- Alternativa universal: descarregar JPEG, abrir wa.me/351912714277 com cores/localização no texto e anexar o ficheiro manualmente. Links wa.me não anexam fotografias automaticamente.
-- Documentação consultada: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share e https://faq.whatsapp.com/5913398998672934/
+- A fotografia fica no dispositivo. Não há envio de imagens a APIs nem armazenamento de fotografias no servidor.
+- `workers/surface.worker.ts` executa Mask2Former Swin Tiny COCO via ONNX Runtime Web em Web Worker. O modelo público é descarregado de uma revisão fixa do Hugging Face; apenas os ficheiros públicos do modelo são guardados em CacheStorage.
+- `lib/surface-model.ts` normaliza a imagem e converte as previsões do modelo em parede (COCO 131) ou teto (118), com limiar de confiança de 0,65. Outros objetos, áreas incertas, revestimentos de madeira, pedra e azulejo não são pintáveis.
+- `lib/paint.ts` seleciona a componente ligada à posição clicada. Protege uma margem de 2 píxeis na resolução de análise junto às áreas excluídas. A recoloração usa a máscara, mantém a luminância relativa e não modifica os píxeis fora da seleção.
+- `components/paint-simulator.tsx` permite clique/toque ou setas + Enter. A paleta produz uma pré-visualização. O botão de confirmação está imediatamente abaixo das cores; apenas cores confirmadas entram na exportação e pedido de orçamento. Escape/Cancelar descarta a pré-visualização.
+- A primeira utilização descarrega cerca de 215 MB (modelo e motor). Exige internet; o processamento é local. Cancelamento e timeout de quatro minutos terminam o worker. Sem deteção válida, não é permitido pintar.
+- Fotografias JPG/PNG/WebP até 12 MB e 40 MP, reduzidas para 1600 píxeis no lado maior; análise em 384 × 384. Até 8 superfícies.
+- Limitação: a segmentação é probabilística. Objetos pequenos ou pouco visíveis podem ser confundidos; a seleção deve ser revista antes de confirmar. Paredes adjacentes sem separação reconhecida podem formar uma única superfície. Não se afirma deteção perfeita em todas as fotografias.
+- Exportação JPEG com legenda de paredes/teto e cores, sem EXIF original. O WhatsApp abre com texto; a fotografia é anexada manualmente ou partilhada pela Web Share API, com destinatário e envio confirmados pelo cliente.
 
-Validação desta alteração: `node --experimental-strip-types --test tests/paint.test.mjs` (6 testes), `npx.cmd tsc --noEmit`, `npx.cmd oxlint app/page.tsx components/paint-simulator.tsx lib/paint.ts` e `npm.cmd run build`. Sem teste interativo em navegador, captura real de câmara ou envio real pelo WhatsApp. Verificar esses fluxos num telemóvel compatível antes de disponibilizar ao público. Esta alteração está local e aguarda autorização para atualizar a publicação privada existente.
+### Fontes e dependências
+
+- ONNX Runtime Web 1.29.0 (MIT): https://github.com/microsoft/onnxruntime
+- Modelo: https://huggingface.co/NyiNyiMyo/mask2former_coco_tiny/tree/9d4710f57cf767145f95f806bb34227b2ee83f5f (conversão identificada como Apache-2.0).
+- Modelo de origem/classes: https://huggingface.co/facebook/mask2former-swin-tiny-coco-panoptic
+- Mask2Former (MIT): https://github.com/facebookresearch/Mask2Former/blob/main/LICENSE
+- Versões e lockfile preservados, com ONNX Runtime Web como nova dependência necessária para inferência no dispositivo. ONNX Runtime Node e Sharp são dependências de desenvolvimento para validação real do modelo.
+
+### Verificações
+
+- `node --experimental-strip-types --test tests/paint.test.mjs`: 10 testes, incluindo proteção de objetos interiores, separação parede/teto e rejeição de previsões incertas.
+- `npx.cmd tsc --noEmit` e lint direcionado aos ficheiros alterados.
+- `npm.cmd run build`: inclui o worker e WASM no resultado de produção.
+- Inferência real em três fotografias de interiores: parede/teto e objetos inspecionados em máscaras locais. Backend WASM validado separadamente numa fotografia, cerca de 21 segundos neste computador incluindo inicialização.
+- Câmara, interface interativa e envio real de WhatsApp não foram testados num telemóvel. As verificações de inferência não substituem esses testes.
+- As ligações dos ficheiros remotos necessários responderam 200 com CORS permissivo.
