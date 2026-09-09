@@ -6,6 +6,9 @@ import { Camera, Upload, Check, Trash2, Download, Share2, MessageCircle, Eye, X,
 import { Button } from '@/components/ui/button';
 import { MAX_BYTES, PALETTE, colorLabel, photoType, quoteMessage, recolor, selectSurface } from '@/lib/paint';
 import type { Point, Wall } from '@/lib/paint';
+// Vite's ?worker plugin supplies a default constructor, not the source module.
+// oxlint-disable-next-line import/default
+import SurfaceWorker from '../workers/surface.worker?worker';
 
 type Photo = { pixels: ImageData; modelPixels: Uint8ClampedArray; width: number; height: number; key: number };
 type Export = { file: File; url: string; signature: string };
@@ -52,7 +55,7 @@ export default function PaintSimulator() {
     setDetecting(true);setLabels(null);setError('');setNotice('A preparar a deteção automática…');
     if(timeout.current)clearTimeout(timeout.current);
     try {
-      if(!worker.current)worker.current=new Worker(new URL('../workers/surface.worker.ts',import.meta.url),{type:'module'});
+      if(!worker.current)worker.current=new SurfaceWorker();
       worker.current.onmessage=({data}:MessageEvent<DetectionReply>)=>{
         if(data.id!==loadId.current)return;
         if(data.status==='progress'){setNotice(data.message??'A analisar…');return;}
@@ -65,7 +68,7 @@ export default function PaintSimulator() {
       timeout.current=setTimeout(()=>detectionFailed('A deteção demorou demasiado. Verifique a ligação e tente novamente.'),240_000);
       const pixels=new Uint8ClampedArray(image.modelPixels);
       worker.current.postMessage({id:image.key,pixels,width:image.width,height:image.height},[pixels.buffer]);
-    }catch{detectionFailed('Este navegador não conseguiu iniciar a deteção. Experimente um navegador atualizado.');}
+    }catch{detectionFailed('Não foi possível carregar o motor de deteção. Atualize a página e tente novamente.');}
   }
 
   async function loadPhoto(event: ChangeEvent<HTMLInputElement>) {

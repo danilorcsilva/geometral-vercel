@@ -53,3 +53,7 @@ Build de produção e TypeScript concluídos. Lint dos ficheiros da aplicação 
 - Inferência real em três fotografias de interiores: parede/teto e objetos inspecionados em máscaras locais. Backend WASM validado separadamente numa fotografia, cerca de 21 segundos neste computador incluindo inicialização.
 - Câmara, interface interativa e envio real de WhatsApp não foram testados num telemóvel. As verificações de inferência não substituem esses testes.
 - As ligações dos ficheiros remotos necessários responderam 200 com CORS permissivo.
+
+### Correção do carregamento em produção
+
+O Vinext reescrevia `import.meta.url` na referência do worker para `file:///ROOT/components/paint-simulator.tsx`, provocando erro síncrono na criação do Worker publicado. A importação Vite `?worker` gera um construtor com URL HTTP relativa à origem. `node --test tests/worker-build.test.mjs`, após o build, verifica o URL real emitido, a ausência do caminho local e a existência do ficheiro no pacote.
