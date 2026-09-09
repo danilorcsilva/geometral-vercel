@@ -34,7 +34,8 @@ Build de produção e TypeScript concluídos. Lint dos ficheiros da aplicação 
 - `components/paint-simulator.tsx` permite clique/toque ou setas + Enter. A paleta produz uma pré-visualização. O botão de confirmação está imediatamente abaixo das cores; apenas cores confirmadas entram na exportação e pedido de orçamento. Escape/Cancelar descarta a pré-visualização.
 - A primeira utilização descarrega cerca de 215 MB (modelo e motor). Exige internet; o processamento é local. Cancelamento e timeout de quatro minutos terminam o worker. Sem deteção válida, não é permitido pintar.
 - Fotografias JPG/PNG/WebP até 12 MB e 40 MP, reduzidas para 1600 píxeis no lado maior; análise em 384 × 384. Até 8 superfícies.
-- Limitação: a segmentação é probabilística. Objetos pequenos ou pouco visíveis podem ser confundidos; a seleção deve ser revista antes de confirmar. Paredes adjacentes sem separação reconhecida podem formar uma única superfície. Não se afirma deteção perfeita em todas as fotografias.
+- `lib/surface-geometry.ts` limita cada seleção a um quadrilátero. Procura linhas de contraste sustentado numa grelha de 192 × 192, separa planos quando encontra evidência e usa o retângulo envolvente quando não encontra. Os quatro cantos são ajustáveis por arrasto ou controlos acessíveis. A máscara final é sempre a interseção com a deteção semântica: o quadrilátero não preenche objetos ou áreas incertas. Superfícies já confirmadas não são repintadas por outra seleção.
+- Limitação: a segmentação e a sugestão dos quatro limites são aproximadas. Sombras ou mobiliário podem gerar linhas falsas e cantos pouco contrastados podem passar despercebidos. Objetos pequenos ou pouco visíveis podem ser confundidos; reveja a máscara e ajuste os cantos antes de confirmar. Isto não é reconstrução 3D nem garante deteção perfeita em todas as fotografias.
 - Exportação JPEG com legenda de paredes/teto e cores, sem EXIF original. O WhatsApp abre com texto; a fotografia é anexada manualmente ou partilhada pela Web Share API, com destinatário e envio confirmados pelo cliente.
 
 ### Fontes e dependências
@@ -47,7 +48,7 @@ Build de produção e TypeScript concluídos. Lint dos ficheiros da aplicação 
 
 ### Verificações
 
-- `node --experimental-strip-types --test tests/paint.test.mjs`: 10 testes, incluindo proteção de objetos interiores, separação parede/teto e rejeição de previsões incertas.
+- `node --experimental-strip-types --test tests/paint.test.mjs tests/surface-geometry.test.mjs`: proteção de objetos interiores, separação parede/teto, rejeição de previsões incertas, recorte entre planos frontais e inclinados, e manutenção dos píxeis exteriores ao quadrilátero.
 - `npx.cmd tsc --noEmit` e lint direcionado aos ficheiros alterados.
 - `npm.cmd run build`: inclui o worker e WASM no resultado de produção.
 - Inferência real em três fotografias de interiores: parede/teto e objetos inspecionados em máscaras locais. Backend WASM validado separadamente numa fotografia, cerca de 21 segundos neste computador incluindo inicialização.

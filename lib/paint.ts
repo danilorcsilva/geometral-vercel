@@ -1,5 +1,5 @@
 export type Point = { x: number; y: number };
-export type Wall = { id: number; points?: Point[]; mask?: Uint8Array; kind?: 'Parede' | 'Teto'; color: string };
+export type Wall = { id: number; points?: Point[]; mask?: Uint8Array; sourceMask?: Uint8Array; kind?: 'Parede' | 'Teto'; color: string };
 export const MAX_BYTES = 12 * 1024 * 1024;
 export const PALETTE = [
   { name: 'Linho', hex: '#e6dfd1' }, { name: 'Areia', hex: '#c6b293' },

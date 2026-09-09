@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, KeyboardEvent, PointerEvent } from 'react';
 import { Camera, Upload, Check, Trash2, Download, Share2, MessageCircle, Eye, X, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { MAX_BYTES, PALETTE, colorLabel, photoType, quoteMessage, recolor, selectSurface } from '@/lib/paint';
+import { MAX_BYTES, PALETTE, colorLabel, photoType, quoteMessage, recolor, selectSurface, validPolygon } from '@/lib/paint';
+import { clipSurface, surfaceQuad } from '@/lib/surface-geometry';
 import type { Point, Wall } from '@/lib/paint';
 // Vite's ?worker plugin supplies a default constructor, not the source module.
 // oxlint-disable-next-line import/default
@@ -38,9 +39,10 @@ export default function PaintSimulator() {
   const worker = useRef<Worker | null>(null);
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointerStart = useRef<{x:number;y:number} | null>(null);
+  const draggingCorner = useRef<number | null>(null);
   const busy=loading||detecting;
   const previewWalls=useMemo(()=>draft?[...walls.filter(w=>w.id!==draft.id),draft]:walls,[walls,draft]);
-  const exportSignature = JSON.stringify([photo?.key, walls.map(w=>[w.id,w.color])]);
+  const exportSignature = JSON.stringify([photo?.key, walls.map(w=>[w.id,w.color,w.points])]);
   const ready = !!exported && exported.signature === exportSignature && !busy && !draft && walls.length > 0;
   const text = quoteMessage(walls, location);
 
@@ -136,6 +138,12 @@ export default function PaintSimulator() {
       }
     }
     ctx.putImageData(new ImageData(bytes,photo.width,photo.height),0,0);
+    if(!original&&draft?.points?.length===4) {
+      const scale=photo.width/Math.max(1,canvas.current.clientWidth);
+      ctx.beginPath();draft.points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x*photo.width,p.y*photo.height);else ctx.lineTo(p.x*photo.width,p.y*photo.height);});ctx.closePath();
+      ctx.strokeStyle='#f5dc82';ctx.lineWidth=2*scale;ctx.stroke();
+      draft.points.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x*photo.width,p.y*photo.height,11*scale,0,Math.PI*2);ctx.fillStyle='#243d33';ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font=`bold ${12*scale}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p.x*photo.width,p.y*photo.height);});
+    }
     if (keyboard&&!original) {
       const scale = photo.width / Math.max(1,canvas.current.clientWidth),x=cursor.x*photo.width,y=cursor.y*photo.height;
       ctx.beginPath();ctx.moveTo(x-10*scale,y);ctx.lineTo(x+10*scale,y);ctx.moveTo(x,y-10*scale);ctx.lineTo(x,y+10*scale);ctx.strokeStyle='#fff';ctx.lineWidth=3*scale;ctx.stroke();ctx.strokeStyle='#243d33';ctx.lineWidth=scale;ctx.stroke();
@@ -151,10 +159,39 @@ export default function PaintSimulator() {
     if(walls.length>=8){setError('Pode guardar até 8 superfícies nesta fotografia. Remova uma para continuar.');return;}
     const surface=selectSurface(labels,photo.width,photo.height,point);
     if(!surface){setDraft(null);setNotice('Este ponto não foi identificado como parede ou teto. Clique no centro de uma superfície livre.');return;}
-    setDraft({id:nextWall.current,mask:surface.mask,kind:surface.kind,color});
-    setNotice(`${surface.kind} selecionado automaticamente. Experimente a cor e confirme abaixo da paleta.`);
+    // Confirmed surfaces own their pixels. A second selection cannot recolour them.
+    for(const wall of walls)if(wall.mask)for(let i=0;i<surface.mask.length;i++)if(wall.mask[i])surface.mask[i]=0;
+    const points=surfaceQuad(surface.mask,photo.pixels.data,photo.width,photo.height,point);
+    setDraft({id:nextWall.current,sourceMask:surface.mask,mask:clipSurface(surface.mask,photo.width,photo.height,points),points,kind:surface.kind,color});
+    setNotice(`${surface.kind}: limites sugeridos. Se necessário, ajuste os quatro cantos antes de confirmar a cor.`);
+  }
+  function moveCorner(index:number,point:Point) {
+    if(!photo||busy)return;
+    setDraft(d=>{
+      if(!d?.points||!d.sourceMask)return d;
+      const points=d.points.map((p,i)=>i===index?point:p);
+      // Reject crossed or collapsed shapes; corner order stays clockwise.
+      const cross=points.map((p,i)=>{const a=points[(i+1)%4],b=points[(i+2)%4];return (a.x-p.x)*(b.y-a.y)-(a.y-p.y)*(b.x-a.x);});
+      if(!validPolygon(points)||cross.some(v=>v<=0))return d;
+      const mask=clipSurface(d.sourceMask,photo.width,photo.height,points);
+      if(!mask.some(v=>v))return d;
+      return {...d,points,mask};
+    });
+  }
+  function pointerDown(event:PointerEvent<HTMLCanvasElement>) {
+    pointerStart.current={x:event.clientX,y:event.clientY};
+    if(busy||original||event.button!==0)return;
+    const rect=event.currentTarget.getBoundingClientRect();
+    const corner=draft?.points?.findIndex(p=>Math.hypot(p.x*rect.width-(event.clientX-rect.left),p.y*rect.height-(event.clientY-rect.top))<24)??-1;
+    if(corner>=0){draggingCorner.current=corner;event.currentTarget.setPointerCapture(event.pointerId);event.preventDefault();}
+  }
+  function pointerMove(event:PointerEvent<HTMLCanvasElement>) {
+    if(draggingCorner.current===null)return;
+    const rect=event.currentTarget.getBoundingClientRect();
+    moveCorner(draggingCorner.current,{x:Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height))});
   }
   function pointer(event:PointerEvent<HTMLCanvasElement>) {
+    if(draggingCorner.current!==null){pointerMove(event);draggingCorner.current=null;pointerStart.current=null;return;}
     const start=pointerStart.current;pointerStart.current=null;
     if(event.button!==0||!start||Math.hypot(start.x-event.clientX,start.y-event.clientY)>8)return;
     const rect=event.currentTarget.getBoundingClientRect();setKeyboard(false);
@@ -192,8 +229,9 @@ export default function PaintSimulator() {
     {photo&&!busy&&!labels&&<Button variant="outline" onClick={()=>analyse({...photo,key:loadId.current})}><RefreshCw/>Tentar deteção novamente</Button>}
     {!photo?<div className="paint-empty"><Camera size={40}/><h3>A sua casa, com uma nova cor.</h3><p>Escolha uma fotografia bem iluminada, com paredes e teto visíveis.<br/>As superfícies são identificadas automaticamente.</p></div>:<div className="paint-workspace" aria-busy={busy}>
       <div className="paint-stage"><div className="paint-stage-header"><strong>{busy?'A identificar superfícies':original?'Fotografia original':draft?`${draft.kind} selecionado`:'Clique numa parede ou no teto'}</strong><Button variant="outline" onClick={()=>setOriginal(v=>!v)} disabled={busy} aria-pressed={original}><Eye/>{original?'Ver cores':'Ver original'}</Button></div>
-        <canvas ref={canvas} width={photo.width} height={photo.height} className="paint-canvas marking" tabIndex={0} aria-label="Fotografia: clique numa parede ou no teto. Com o teclado, use as setas e Enter para selecionar." aria-describedby="paint-instructions" onPointerDown={event=>{pointerStart.current={x:event.clientX,y:event.clientY};}} onPointerUp={pointer} onPointerCancel={()=>{pointerStart.current=null;}} onKeyDown={key}>O seu navegador precisa de suportar canvas para editar a fotografia.</canvas>
-        <p id="paint-instructions" className="paint-hint">Clique no centro de uma parede ou do teto. A seleção acompanha a superfície identificada e exclui as áreas detetadas como objetos. A borda dourada assinala a seleção em edição.</p>
+        <canvas ref={canvas} width={photo.width} height={photo.height} className="paint-canvas marking" style={{touchAction:draft?'none':'pan-y'}} tabIndex={0} aria-label="Fotografia: clique numa parede ou no teto. Com o teclado, use as setas e Enter para selecionar." aria-describedby="paint-instructions" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointer} onPointerCancel={()=>{pointerStart.current=null;draggingCorner.current=null;}} onKeyDown={key}>O seu navegador precisa de suportar canvas para editar a fotografia.</canvas>
+        <p id="paint-instructions" className="paint-hint">Clique numa parede ou no teto. O contorno de quatro lados limita a área; os objetos reconhecidos ficam protegidos. Arraste os cantos numerados para alinhar o contorno com a parede, incluindo a perspetiva.</p>
+        {draft?.points&&<details className="paint-key-help"><summary>Ajustar os quatro cantos com precisão</summary><p>Use estes controlos ou arraste os cantos na fotografia. A cor fica limitada à área reconhecida como parede ou teto.</p>{draft.points.map((p,i)=><fieldset key={i} style={{marginBlock:12,border:0,padding:0}}><legend>Canto {i+1}</legend>{(['x','y'] as const).map(axis=><label key={axis} style={{display:'flex',gap:12,alignItems:'center'}}>{axis==='x'?'Horizontal':'Vertical'}<input style={{flex:1,minWidth:0}} type="range" min="0" max="100" step="0.5" value={p[axis]*100} aria-label={`Canto ${i+1}: ${axis==='x'?'horizontal':'vertical'}`} onChange={e=>moveCorner(i,{...p,[axis]:Number(e.target.value)/100})}/><output>{Math.round(p[axis]*100)}%</output></label>)}</fieldset>)}</details>}
         <details className="paint-key-help"><summary>Selecionar com o teclado</summary><p>Foque a fotografia. Use as setas para mover o cursor, Shift + seta para passos maiores e Enter para selecionar a superfície. Escape cancela a alteração. Use Tab para chegar às cores e ao botão de confirmação.</p></details>
       </div>
       <aside className="paint-controls" aria-label="Cores e pedido de orçamento"><h3>A sua escolha de cor</h3><p className="paint-hint">{draft?`${draft.kind} ${draft.id} · escolha uma cor`:'Clique primeiro numa parede ou no teto.'}</p>
