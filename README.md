@@ -62,3 +62,11 @@ Referências consultadas em 2026-09-09/10:
 - `node tests/enquiries.integration.mjs`: apenas contra Wrangler em localhost:8787 com DB/R2 de teste isolados. Verifica demo desativada no build, configuração inicial autorizada, login válido/inválido, upload inválido/válido, persistência, acesso anónimo bloqueado a pedidos e imagens, CSRF, eliminação e logout. Usa proprietário `owner@example.invalid` exclusivamente local e palavra-passe aleatória que não é impressa.
 - Testes de interface em navegador/telemóvel e envio real pelo WhatsApp não foram executados. Validação visual das três imagens recoloridas realizada diretamente nos artefactos locais.
 - Componentes antigos de deteção permanecem fora da árvore de importação da página; não são enviados para o navegador. `tests/worker-build.test.mjs` verifica esta fronteira no build.
+
+## Identidade visual (10 de setembro de 2026)
+
+Marca GA refinada a partir da imagem enviada pelo proprietário, com fundo transparente real. Mantém tijolos, monograma entrelaçado e amarelo/dourado, azul e vermelho. Tipografia HTML separada mostra Geometral e Acabamentos para leitura nítida. Interface em azul profundo, dourado nos destaques e pequenos apontamentos vermelhos; as cores das amostras de tinta não foram alteradas.
+
+Instagram no rodapé: https://www.instagram.com/geometral.acabamentos/. O perfil não carregou no acesso de pesquisa e não foram encontrados posts verificáveis. Não foram reutilizados posts, testemunhos ou métricas do Instagram.
+
+Imagem editada com image_gen integrado. Prompt: refinar o monograma GA de tijolos da referência, conservar silhueta e entrelaçamento, dourado no topo/esquerda, azul à direita e salpicos vermelhos na base; remover texto e telefone; isolar símbolo em PNG com transparência alpha real, incluindo espaços interiores, sem fundo ou novos elementos. Asset de aplicação: public/images/brand/geometral-ga.png.
