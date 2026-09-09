@@ -1,6 +1,6 @@
 # Geometral — proposta de website
 
-Website de apresentação em português, com 15 secções, navegação móvel e contacto direto por WhatsApp. Não recolhe dados em servidor. Os links abrem a aplicação WhatsApp e não enviam mensagens automaticamente.
+Website de apresentação em português, com 15 secções, navegação móvel e contacto direto por WhatsApp. O estúdio recolhe pedidos e fotografias apenas após autorização no formulário. Os links abrem a aplicação WhatsApp e não enviam mensagens automaticamente.
 
 ## Desenvolvimento
 
@@ -23,38 +23,42 @@ A publicação Sites é privada. O domínio geometral.pt não foi alterado. Nave
 
 ## Validação
 
-Build de produção e TypeScript concluídos. Lint dos ficheiros da aplicação sem erros. O lint global do starter apresenta ocorrências nos componentes Shadcn fornecidos; não foram alterados componentes de terceiros não usados. A instalação reportou 11 avisos de dependências (1 baixo, 2 moderados, 8 altos); não foi aplicada atualização forçada do starter.
+Build de produção e TypeScript concluídos. Lint dos ficheiros da aplicação sem erros. O lint global do starter apresenta ocorrências nos componentes Shadcn fornecidos; não foram alterados componentes de terceiros não usados. O gestor de pacotes reporta avisos no conjunto de dependências; não foi aplicada atualização forçada do starter. Drizzle ORM e Kit são ferramentas de desenvolvimento para gerar migrações, não entram no runtime.
 
-## Simulador de cores automático
+## Estúdio de cor e pedidos (setembro de 2026)
 
-- A fotografia fica no dispositivo. Não há envio de imagens a APIs nem armazenamento de fotografias no servidor.
-- `workers/surface.worker.ts` executa Mask2Former Swin Tiny COCO via ONNX Runtime Web em Web Worker. O modelo público é descarregado de uma revisão fixa do Hugging Face; apenas os ficheiros públicos do modelo são guardados em CacheStorage.
-- `lib/surface-model.ts` normaliza a imagem e converte as previsões do modelo em parede (COCO 131) ou teto (118), com limiar de confiança de 0,65. Outros objetos, áreas incertas, revestimentos de madeira, pedra e azulejo não são pintáveis.
-- `lib/paint.ts` seleciona a componente ligada à posição clicada. Protege uma margem de 2 píxeis na resolução de análise junto às áreas excluídas. A recoloração usa a máscara, mantém a luminância relativa e não modifica os píxeis fora da seleção.
-- `components/paint-simulator.tsx` permite clique/toque ou setas + Enter. A paleta produz uma pré-visualização. O botão de confirmação está imediatamente abaixo das cores; apenas cores confirmadas entram na exportação e pedido de orçamento. Escape/Cancelar descarta a pré-visualização.
-- A primeira utilização descarrega cerca de 215 MB (modelo e motor). Exige internet; o processamento é local. Cancelamento e timeout de quatro minutos terminam o worker. Sem deteção válida, não é permitido pintar.
-- Fotografias JPG/PNG/WebP até 12 MB e 40 MP, reduzidas para 1600 píxeis no lado maior; análise em 384 × 384. Até 8 superfícies.
-- `lib/surface-geometry.ts` limita cada seleção a um quadrilátero. Procura linhas de contraste sustentado numa grelha de 192 × 192, separa planos quando encontra evidência e usa o retângulo envolvente quando não encontra. Os quatro cantos são ajustáveis por arrasto ou controlos acessíveis. A máscara final é sempre a interseção com a deteção semântica: o quadrilátero não preenche objetos ou áreas incertas. Superfícies já confirmadas não são repintadas por outra seleção.
-- Limitação: a segmentação e a sugestão dos quatro limites são aproximadas. Sombras ou mobiliário podem gerar linhas falsas e cantos pouco contrastados podem passar despercebidos. Objetos pequenos ou pouco visíveis podem ser confundidos; reveja a máscara e ajuste os cantos antes de confirmar. Isto não é reconstrução 3D nem garante deteção perfeita em todas as fotografias.
-- Exportação JPEG com legenda de paredes/teto e cores, sem EXIF original. O WhatsApp abre com texto; a fotografia é anexada manualmente ou partilhada pela Web Share API, com destinatário e envio confirmados pelo cliente.
+O estúdio substitui a edição de fotografias por três ambientes preparados (sala, quarto, cozinha), 24 referências digitais de cor e seis acabamentos: mate, acetinado, areado fino, efeito cal, estuque decorativo e metalizado suave. As máscaras são definidas no catálogo e não executam deteção nem descarregam modelos. Imagens originais geradas com imagegen; máscaras e materiais revistos em imagens renderizadas locais. As simulações não são códigos oficiais de fabricantes nem promessa de correspondência física.
 
-### Fontes e dependências
+Referências consultadas em 2026-09-09/10:
+- https://cin.com/deco/pt/pt/catalogo-interiores-1
+- https://cin.com/deco/pt/pt/saiba-como-escolher-a-tinta-indicada-para-cada-divisao-e-tipo-de-necessidade
+- https://tintasrobbialac.pt/catalogo/efeitos-decorativos?p=1
 
-- ONNX Runtime Web 1.29.0 (MIT): https://github.com/microsoft/onnxruntime
-- Modelo: https://huggingface.co/NyiNyiMyo/mask2former_coco_tiny/tree/9d4710f57cf767145f95f806bb34227b2ee83f5f (conversão identificada como Apache-2.0).
-- Modelo de origem/classes: https://huggingface.co/facebook/mask2former-swin-tiny-coco-panoptic
-- Mask2Former (MIT): https://github.com/facebookresearch/Mask2Former/blob/main/LICENSE
-- Versões e lockfile preservados, com ONNX Runtime Web como nova dependência necessária para inferência no dispositivo. ONNX Runtime Node e Sharp são dependências de desenvolvimento para validação real do modelo.
+### Fluxo
 
-### Verificações
+1. O cliente escolhe ambiente, cor e acabamento. Não carrega fotos para recolorir.
+2. Abaixo, pode anexar até três fotografias, além de nome, contacto, localização e observações. O cliente não necessita de conta.
+3. A aplicação reencoda as fotografias para JPEG (sem EXIF), até 1600 px. O servidor limita o corpo e valida extensão, MIME, assinatura, dimensões e campos. Só depois grava os objetos privados em R2 e os metadados em D1.
+4. O botão WhatsApp inclui um link `/pedidos/:id`. A aplicação não envia mensagens automaticamente. A equipa inicia sessão e vê a combinação reproduzida e as fotos originais.
+5. Os pedidos expiram após 90 dias. As APIs deixam de os servir imediatamente nessa data; a remoção física é oportunista, até dez registos expirados por consulta da listagem ou novo envio. Não há cron de retenção. A equipa pode eliminar imediatamente pedido e fotografias.
 
-- `node --experimental-strip-types --test tests/paint.test.mjs tests/surface-geometry.test.mjs`: proteção de objetos interiores, separação parede/teto, rejeição de previsões incertas, recorte entre planos frontais e inclinados, e manutenção dos píxeis exteriores ao quadrilátero.
-- `npx.cmd tsc --noEmit` e lint direcionado aos ficheiros alterados.
-- `npm.cmd run build`: inclui o worker e WASM no resultado de produção.
-- Inferência real em três fotografias de interiores: parede/teto e objetos inspecionados em máscaras locais. Backend WASM validado separadamente numa fotografia, cerca de 21 segundos neste computador incluindo inicialização.
-- Câmara, interface interativa e envio real de WhatsApp não foram testados num telemóvel. As verificações de inferência não substituem esses testes.
-- As ligações dos ficheiros remotos necessários responderam 200 com CORS permissivo.
+### Acesso e ambientes
 
-### Correção do carregamento em produção
+- `/equipa`: utilizador e palavra-passe próprios, verificados no servidor; sessão opaca aleatória em cookie HttpOnly, Secure em produção, SameSite=Strict, validade de oito horas. D1 guarda só o hash do token.
+- Primeiro acesso: apenas o proprietário identificado pelo cabeçalho de identidade da plataforma e `GEOMETRAL_OWNER_EMAIL` pode criar a conta inicial. Nunca há credenciais padrão. O proprietário define a palavra-passe na interface; só o hash PBKDF2-SHA256 com salt aleatório é guardado (100000 iterações, mínimo 14 caracteres). Proteção contra tentativas repetidas e pedidos entre origens.
+- `GEOMETRAL_OWNER_EMAIL` é configurada em Sites, não no repositório. Alterar esta configuração não substitui uma conta já criada.
+- Em desenvolvimento Vite (`import.meta.env.DEV`) e hostname localhost, entrada demo direta; `/pedidos/demo` mostra um exemplo sem inserir dados. No build de produção esse acesso não existe. Não habilitar demo por parâmetro, cookie do cliente ou variável pública.
+- Todas as leituras de pedidos e imagens exigem sessão. O link aleatório não é uma autorização. Fotografias não têm URLs públicas nem cache partilhada. Dados pessoais não aparecem em metadados sociais.
+- A publicação Sites continua privada ao proprietário. Para clientes externos, é necessário alterar explicitamente o acesso do Site para público; a autenticação da área Geometral continuará separada.
 
-O Vinext reescrevia `import.meta.url` na referência do worker para `file:///ROOT/components/paint-simulator.tsx`, provocando erro síncrono na criação do Worker publicado. A importação Vite `?worker` gera um construtor com URL HTTP relativa à origem. `node --test tests/worker-build.test.mjs`, após o build, verifica o URL real emitido, a ausência do caminho local e a existência do ficheiro no pacote.
+### Persistência
+
+`.openai/hosting.json`: D1 `DB` e R2 `PHOTOS`; recursos reais geridos por Sites. Esquema `db/schema.ts`, migrações Drizzle em `drizzle/`. Não criar tabelas durante requests. Não guardar fotografias nem pedidos no localStorage. Não colocar fixtures locais no deploy.
+
+### Verificação
+
+- `node --experimental-strip-types --test tests/room-studio.test.mjs`: 432 combinações válidas, renderização e preservação do mobiliário, materiais distintos, validação de JPEG e formulário, hashes de palavra-passe.
+- `npx.cmd tsc --noEmit`, lint direcionado e `npm.cmd run build`.
+- `node tests/enquiries.integration.mjs`: apenas contra Wrangler em localhost:8787 com DB/R2 de teste isolados. Verifica demo desativada no build, configuração inicial autorizada, login válido/inválido, upload inválido/válido, persistência, acesso anónimo bloqueado a pedidos e imagens, CSRF, eliminação e logout. Usa proprietário `owner@example.invalid` exclusivamente local e palavra-passe aleatória que não é impressa.
+- Testes de interface em navegador/telemóvel e envio real pelo WhatsApp não foram executados. Validação visual das três imagens recoloridas realizada diretamente nos artefactos locais.
+- Componentes antigos de deteção permanecem fora da árvore de importação da página; não são enviados para o navegador. `tests/worker-build.test.mjs` verifica esta fronteira no build.

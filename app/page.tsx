@@ -2,7 +2,7 @@
 import { ArrowUpRight, ArrowDown, MessageCircle, Check, Menu, X, Phone, Mail } from 'lucide-react';
 import { useState } from 'react';
 import Image from 'next/image';
-import PaintSimulator from '@/components/paint-simulator';
+import PaintSimulator from '@/components/room-studio';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
 const whatsapp='https://wa.me/351912714277?text='+encodeURIComponent('Olá, Geometral! Gostaria de pedir um orçamento de pintura.');
 const faqs=[['Como peço um orçamento?','Fale connosco pelo WhatsApp. Indique a localização, o tipo de espaço e o que pretende pintar. Se possível, envie fotografias para facilitar a avaliação.'],['Quanto tempo demora a pintura?','O prazo depende da área, do estado das superfícies e dos acabamentos pretendidos. Partilhe os detalhes do espaço para podermos avaliar o trabalho e combinar o calendário.'],['Pintam casas e espaços comerciais?','Sim. A Geometral apresenta serviços de pintura residencial, comercial e acabamentos personalizados.'],['Qual é a área de atendimento?','Lisboa e Grande Lisboa são a referência de localização da Geometral. Para trabalhos noutras regiões de Portugal, consulte a disponibilidade por WhatsApp.'],['Como escolher a cor e o acabamento?','A luz natural, os materiais existentes e o uso de cada divisão ajudam a orientar a escolha. Uma amostra na parede permite observar a cor em diferentes momentos do dia.']];
