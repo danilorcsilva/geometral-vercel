@@ -27,3 +27,13 @@
 
 /* Dark footer aligned with the Geometral blue and gold identity. */
 .footer{background:#102c42;color:#edf3f7;border-top:3px solid #efb837}.footer .brand-wordmark strong{color:#fff}.footer .brand-wordmark small{color:#efc66b}.footer p,.footer-instagram small{color:#c2d1dd}.footer-contacts,.footer-links{color:#edf3f7}.footer-bottom{color:#c2d1dd;border-top-color:#3b556a}.footer-credit strong{color:#fff}.footer .credit-heart{color:#ff8977}.footer a:hover,.footer-cookie-link:hover{color:#f2ca70}.footer a:focus-visible,.footer-cookie-link:focus-visible{outline-color:#f2ca70}.footer .cookie-banner{color:#183b56}.footer .cookie-banner p,.footer .cookie-dialog p{color:#526574}.footer .cookie-dialog{color:#183b56}
+
+/* Aligned footer navigation and contact columns. */
+.footer{grid-template-columns:minmax(260px,1.3fr) minmax(135px,.7fr) minmax(210px,1fr) minmax(180px,.9fr);align-items:start;gap:44px 32px;padding-top:64px}
+.footer-column{min-width:0;padding-top:16px}.footer .footer-heading{margin:0 0 20px;font-family:inherit;font-size:12px;font-weight:650;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;color:#efc66b}
+.footer-link-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;line-height:1.6}.footer-link-stack>a,.footer-link-stack>.footer-cookie-link{display:inline-flex;align-items:center;min-height:40px;text-align:left}
+.footer .footer-contacts{margin:0;gap:4px;line-height:1.6}.footer-contacts a{min-height:40px;overflow-wrap:anywhere}.footer-contacts svg{flex-shrink:0}
+.footer .footer-instagram{display:inline-flex;justify-content:center;width:44px;height:44px;margin-top:20px;border:1px solid #648096;border-radius:50%;color:#edf3f7}.footer .footer-instagram:hover{color:#f2ca70;border-color:#f2ca70;background:#1b3c54}
+.footer-bottom{align-items:center;gap:16px;padding-top:24px}.footer-brand{min-width:0}
+@media(max-width:1200px){.footer{grid-template-columns:1.2fr 1fr;gap:36px 48px}.footer-column{padding-top:0}}
+@media(max-width:560px){.footer{grid-template-columns:1fr;gap:32px;padding-top:40px}.footer .footer-heading{margin-bottom:12px}.footer-bottom{align-items:flex-start;flex-direction:column}.footer-credit{margin-left:0;justify-content:flex-start}}
