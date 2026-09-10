@@ -70,3 +70,9 @@ Marca GA refinada a partir da imagem enviada pelo proprietário, com fundo trans
 Instagram no rodapé: https://www.instagram.com/geometral.acabamentos/. O perfil não carregou no acesso de pesquisa e não foram encontrados posts verificáveis. Não foram reutilizados posts, testemunhos ou métricas do Instagram.
 
 Imagem editada com image_gen integrado. Prompt: refinar o monograma GA de tijolos da referência, conservar silhueta e entrelaçamento, dourado no topo/esquerda, azul à direita e salpicos vermelhos na base; remover texto e telefone; isolar símbolo em PNG com transparência alpha real, incluindo espaços interiores, sem fundo ou novos elementos. Asset de aplicação: public/images/brand/geometral-ga.png.
+
+## Ordem da página e rodapé
+
+Simulador imediatamente após a abertura; apresentação da Geometral como última secção antes do rodapé. Rodapé com email, telefone, Instagram, acesso ao portal oficial Livro de Reclamações, preferências de cookies e crédito Logins.pt. O link do Livro de Reclamações abre o portal geral; não afirma registo confirmado da entidade.
+
+Aviso de cookies da aplicação: apenas necessários para autenticação, sem analítica/publicidade adicionada. Confirmação local por 180 dias, reabertura no rodapé, diálogo nativo acessível; não introduz rastreadores nem confunde esta confirmação com a autorização de fotografias do formulário. Cookies da plataforma Sites são geridos por essa plataforma.
