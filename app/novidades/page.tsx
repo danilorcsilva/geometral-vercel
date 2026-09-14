@@ -20,10 +20,13 @@ export default function Novidades() {
         <div className="news-intro">
           <p className="eyebrow">EM DESTAQUE · INSTAGRAM</p>
           <h2>Acompanhe<br /><em>cada detalhe.</em></h2>
-          <p>As nossas partilhas também têm lugar aqui. Veja a publicação em destaque e acompanhe a Geometral no Instagram.</p>
+          <p>As nossas partilhas também têm lugar aqui. Veja as publicações em destaque e acompanhe a Geometral no Instagram.</p>
           <a className="text-link" href="https://www.instagram.com/geometral.acabamentos/" target="_blank" rel="noopener noreferrer">@geometral.acabamentos ↗</a>
         </div>
-        <InstagramPost />
+        <div className="news-posts">
+          <InstagramPost permalink="https://www.instagram.com/reel/Daq2DozuRsA/" />
+          <InstagramPost permalink="https://www.instagram.com/reel/DakfvofO9eh/" />
+        </div>
       </article>
     </main>
     <SiteFooter />

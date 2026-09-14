@@ -79,4 +79,4 @@ Aviso de cookies da aplicação: apenas necessários para autenticação, sem an
 
 ## Novidades
 
-A rota `/novidades` apresenta a publicação Instagram fornecida pela Geometral (`Daq2DozuRsA`), com ligação no menu e rodapé partilhados. O conteúdo externo só carrega após clicar em Carregar publicação; a autorização é apenas para a visita atual. Existe sempre um link direto, mesmo se o Instagram bloquear o embed. Não há sincronização automática do perfil: novas publicações devem ser adicionadas no código. Não foram copiadas imagens nem inventadas legendas ou datas.
+A rota `/novidades` apresenta as publicações Instagram fornecidas pela Geometral (`Daq2DozuRsA` e `DakfvofO9eh`), com ligação no menu e rodapé partilhados. O conteúdo externo só carrega após clicar em Carregar publicação; a autorização é apenas para a visita atual. Existe sempre um link direto, mesmo se o Instagram bloquear o embed. Não há sincronização automática do perfil: novas publicações devem ser adicionadas no código. Não foram copiadas imagens nem inventadas legendas ou datas.

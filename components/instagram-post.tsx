@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const permalink = 'https://www.instagram.com/reel/Daq2DozuRsA/';
-
-export default function InstagramPost() {
+export default function InstagramPost({ permalink }: { permalink: string }) {
   const [enabled, setEnabled] = useState(false);
   const [failed, setFailed] = useState(false);
   const container = useRef<HTMLDivElement>(null);
