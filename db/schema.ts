@@ -1,5 +1,6 @@
-import {sqliteTable,text,integer} from 'drizzle-orm/sqlite-core';
-export const staff=sqliteTable('staff',{id:integer('id').primaryKey(),username:text('username').notNull().unique(),password:text('password').notNull(),created:integer('created').notNull()});
-export const sessions=sqliteTable('sessions',{token:text('token').primaryKey(),staffId:integer('staff_id').notNull().references(()=>staff.id),expires:integer('expires').notNull()});
-export const enquiries=sqliteTable('enquiries',{id:text('id').primaryKey(),name:text('name').notNull(),contact:text('contact').notNull(),location:text('location').notNull(),notes:text('notes').notNull(),selection:text('selection').notNull(),photos:text('photos').notNull(),created:integer('created').notNull(),expires:integer('expires').notNull()});
-export const limits=sqliteTable('limits',{key:text('key').primaryKey(),count:integer('count').notNull(),expires:integer('expires').notNull()});
+import {pgTable,text,integer,index} from 'drizzle-orm/pg-core';
+export const staff=pgTable('staff',{id:integer('id').primaryKey(),username:text('username').notNull().unique(),password:text('password').notNull(),created:integer('created').notNull()});
+export const sessions=pgTable('sessions',{token:text('token').primaryKey(),staffId:integer('staff_id').notNull().references(()=>staff.id,{onDelete:'cascade'}),expires:integer('expires').notNull()});
+export const enquiries=pgTable('enquiries',{id:text('id').primaryKey(),name:text('name').notNull(),contact:text('contact').notNull(),location:text('location').notNull(),notes:text('notes').notNull(),selection:text('selection').notNull(),photos:text('photos').notNull(),created:integer('created').notNull(),expires:integer('expires').notNull()},t=>[index('enquiries_expiry').on(t.expires)]);
+export const limits=pgTable('limits',{key:text('key').primaryKey(),count:integer('count').notNull(),expires:integer('expires').notNull()});
+export const news=pgTable('news',{id:text('id').primaryKey(),title:text('title').notNull(),body:text('body').notNull(),page:text('page').notNull(),status:text('status').notNull(),image:text('image'),created:integer('created').notNull(),updated:integer('updated').notNull()},t=>[index('news_publishing').on(t.page,t.status)]);

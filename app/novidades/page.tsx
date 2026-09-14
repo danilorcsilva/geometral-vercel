@@ -1,3 +1,5 @@
+import NewsFeed from '@/components/news-feed';
+export const dynamic='force-dynamic';
 import type { Metadata } from 'next';
 import { SiteHeader, SiteFooter } from '@/components/site-chrome';
 import InstagramPost from '@/components/instagram-post';
@@ -16,6 +18,7 @@ export default function Novidades() {
         <h1>Novidades<em> & inspiração.</em></h1>
         <p>Um olhar sobre a pintura e os acabamentos, partilhado pela Geometral.</p>
       </header>
+      <NewsFeed page="novidades"/>
       <article className="news-feature" aria-label="Publicação da Geometral no Instagram">
         <div className="news-intro">
           <p className="eyebrow">EM DESTAQUE · INSTAGRAM</p>

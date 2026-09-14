@@ -1,0 +1,3 @@
+export const destinations={novidades:'Página Novidades',inicio:'Página inicial — destaques',servicos:'Página inicial — serviços',inspiracao:'Página inicial — inspiração',sobre:'Página inicial — A Geometral'} as const;
+export type Destination=keyof typeof destinations;
+export function newsInput(data:FormData){const title=data.get('title'),body=data.get('body'),page=data.get('page'),status=data.get('status');if(typeof title!=='string'||title.trim().length<3||title.length>160||typeof body!=='string'||body.trim().length<3||body.length>20000||typeof page!=='string'||!Object.hasOwn(destinations,page)||(status!=='draft'&&status!=='published'))throw Error('Preencha o título, o texto, o destino e o estado corretamente.');return {title:title.trim(),body:body.trim(),page,status};}

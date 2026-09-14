@@ -25,7 +25,7 @@ export default function RoomStudio(){
    const bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
    try{if(bitmap.width*bitmap.height>40_000_000||Math.min(bitmap.width,bitmap.height)<100)throw Error('A fotografia deve ter entre 100 × 100 píxeis e 40 megapíxeis.');
     const ratio=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*ratio);canvas.height=Math.round(bitmap.height*ratio);const ctx=canvas.getContext('2d');if(!ctx)throw Error('Não foi possível preparar a fotografia.');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-    const blob=await new Promise<Blob|null>(r=>canvas.toBlob(r,'image/jpeg',.85));if(!blob||blob.size>4*1024*1024)throw Error('Fotografia demasiado grande. Escolha uma imagem mais pequena.');
+    const blob=await new Promise<Blob|null>(r=>canvas.toBlob(r,'image/jpeg',.85));if(!blob||blob.size>1024*1024)throw Error('Fotografia demasiado grande. Escolha uma imagem mais pequena.');
     added.push({file:new File([blob],`fotografia-${attachments.length+added.length+1}.jpg`,{type:'image/jpeg'}),url:URL.createObjectURL(blob)});
    }finally{bitmap.close();}
   }urls.current.push(...added.map(a=>a.url));setAttachments(a=>[...a,...added]);setResult(null);
