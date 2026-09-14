@@ -42,3 +42,5 @@
 .news-posts{display:grid;gap:40px;min-width:0}
 /* Complete Geometral logo supplied by the owner. */
 .brand-logo{display:block;width:160px;height:auto;max-width:100%;object-fit:contain}.footer .footer-brand>.brand{background:#f8f7f3;padding:14px 18px}.footer .brand-logo{width:220px}.team-page .brand-logo{width:170px}@media(max-width:760px){.header .brand-logo{width:145px}}
+
+.instagram-thumbnail{display:block;width:100%;max-width:308px;height:auto;margin:0 auto 28px;object-fit:contain}

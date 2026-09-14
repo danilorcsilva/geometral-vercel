@@ -24,7 +24,7 @@ export default function Novidades() {
           <a className="text-link" href="https://www.instagram.com/geometral.acabamentos/" target="_blank" rel="noopener noreferrer">@geometral.acabamentos ↗</a>
         </div>
         <div className="news-posts">
-          <InstagramPost permalink="https://www.instagram.com/reel/Daq2DozuRsA/" />
+          <InstagramPost permalink="https://www.instagram.com/reel/Daq2DozuRsA/" thumbnail="/images/novidades/Daq2DozuRsA.png" />
           <InstagramPost permalink="https://www.instagram.com/reel/DakfvofO9eh/" />
           <InstagramPost permalink="https://www.instagram.com/reel/DdG7-j0Aw21/" />
         </div>

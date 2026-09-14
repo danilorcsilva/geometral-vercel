@@ -1,8 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-export default function InstagramPost({ permalink }: { permalink: string }) {
+export default function InstagramPost({ permalink, thumbnail }: { permalink: string; thumbnail?: string }) {
   const [enabled, setEnabled] = useState(false);
   const [failed, setFailed] = useState(false);
   const container = useRef<HTMLDivElement>(null);
@@ -26,6 +27,7 @@ export default function InstagramPost({ permalink }: { permalink: string }) {
 
   return <div className="news-post">
     {!enabled ? <div className="instagram-permission">
+      {thumbnail && <Image className="instagram-thumbnail" src={thumbnail} alt="Apresentação da Geometral e dos seus serviços de pintura e acabamentos" width={308} height={465} unoptimized />}
       <span className="eyebrow">GEOMETRAL NO INSTAGRAM</span>
       <h2>Uma publicação,<br /><em>um novo olhar.</em></h2>
       <p>Veja o vídeo de @geometral.acabamentos. Ao carregar, permite a ligação ao Instagram, que pode utilizar cookies e receber dados de navegação.</p>
