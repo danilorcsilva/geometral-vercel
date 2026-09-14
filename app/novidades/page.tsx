@@ -26,6 +26,7 @@ export default function Novidades() {
         <div className="news-posts">
           <InstagramPost permalink="https://www.instagram.com/reel/Daq2DozuRsA/" />
           <InstagramPost permalink="https://www.instagram.com/reel/DakfvofO9eh/" />
+          <InstagramPost permalink="https://www.instagram.com/reel/DdG7-j0Aw21/" />
         </div>
       </article>
     </main>
