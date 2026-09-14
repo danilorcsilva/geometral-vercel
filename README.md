@@ -79,6 +79,6 @@ Aviso de cookies da aplicação: apenas necessários para autenticação, sem an
 
 ## Novidades
 
-A rota `/novidades` apresenta as publicações Instagram fornecidas pela Geometral (`Daq2DozuRsA`, `DakfvofO9eh` e `DdG7-j0Aw21`), com ligação no menu e rodapé partilhados. O conteúdo externo só carrega após clicar em Carregar publicação; a autorização é apenas para a visita atual. Existe sempre um link direto, mesmo se o Instagram bloquear o embed. Não há sincronização automática do perfil: novas publicações devem ser adicionadas no código. Não foram copiadas imagens nem inventadas legendas ou datas.
+A rota `/novidades` apresenta as publicações Instagram fornecidas pela Geometral (`Daq2DozuRsA`, `DakfvofO9eh` e `DdG7-j0Aw21`), com ligação no menu e rodapé partilhados. O conteúdo externo carrega automaticamente ao abrir Novidades. O script oficial do Instagram é partilhado pelas três publicações; as thumbnails aparecem enquanto carrega. Existe sempre um link direto, mesmo se o Instagram bloquear o embed. Não há sincronização automática do perfil: novas publicações devem ser adicionadas no código. Não foram copiadas imagens nem inventadas legendas ou datas.
 
 A identidade usa a logomarca completa fornecida pelo proprietário em `public/images/brand/geometral-logo.png`, com canal alfa transparente. O componente Brand partilha a mesma imagem entre o cabeçalho, rodapé e área da equipa/pedidos. No rodapé escuro, uma superfície clara mantém o contraste do azul original.
