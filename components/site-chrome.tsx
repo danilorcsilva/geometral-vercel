@@ -1,0 +1,15 @@
+'use client';
+import {ArrowUpRight,MessageCircle,Menu,X,Phone,Mail,Camera as Instagram} from 'lucide-react';
+import {useState} from 'react';
+import Link from 'next/link';
+import Brand from './brand';
+import CookiePreferences from './cookie-preferences';
+export const navigation=[['/#simulador','Simulador'],['/#servicos','Serviços'],['/#inspiracao','Inspiração'],['/novidades','Novidades'],['/#contacto','Contactos'],['/#sobre','A Geometral']];
+const whatsapp='https://wa.me/351912714277?text='+encodeURIComponent('Olá, Geometral! Gostaria de pedir um orçamento de pintura.');
+export function SiteHeader(){const [menu,setMenu]=useState(false);return <><a className="skip" href="#conteudo">Saltar para o conteúdo</a><header className="header"><Link className="brand" href="/#inicio" aria-label="Geometral Acabamentos, início"><Brand/></Link><nav aria-label="Navegação principal" className={menu?'is-open':''}>{navigation.map(([href,label])=><Link key={href} href={href} onClick={()=>setMenu(false)}>{label}</Link>)}</nav><a className="button small desktop-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Vamos conversar <ArrowUpRight size={16}/></a><button className="menu-toggle" aria-label={menu?'Fechar menu':'Abrir menu'} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></header></>}
+export function SiteFooter(){return <><footer className="footer">
+<div className="footer-brand"><Link className="brand" href="/#inicio" aria-label="Geometral Acabamentos, início"><Brand/></Link><p>Pintura com um novo olhar.</p><a className="footer-instagram" href="https://www.instagram.com/geometral.acabamentos/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Geometral Acabamentos"><Instagram size={21} aria-hidden="true"/></a></div>
+<nav className="footer-column" aria-label="Navegação do rodapé"><h2 className="footer-heading">Navegação</h2><div className="footer-link-stack">{navigation.map(([href,label])=><Link key={href} href={href}>{label}</Link>)}</div></nav>
+<div className="footer-column"><h2 className="footer-heading">Contactos</h2><address className="footer-contacts"><a href="mailto:geral@geometral.pt"><Mail size={17} aria-hidden="true"/>geral@geometral.pt</a><a href="tel:+351912714277"><Phone size={17} aria-hidden="true"/>+351 912 714 277</a></address></div>
+<div className="footer-column"><h2 className="footer-heading">Informações</h2><div className="footer-link-stack"><a href="https://www.livroreclamacoes.pt/INICIO/" target="_blank" rel="noopener noreferrer">Livro de Reclamações</a><CookiePreferences/><Link href="/#inicio">Voltar ao topo ↑</Link></div></div>
+<div className="footer-bottom"><span>© {new Date().getFullYear()} Geometral.</span><a className="footer-credit" href="https://logins.pt" target="_blank" rel="noopener noreferrer">Feito com <span className="credit-heart" aria-label="coração">♥</span> <strong>Logins.pt</strong></a></div></footer><a className="floating" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contactar Geometral pelo WhatsApp"><MessageCircle size={24}/></a></>}
