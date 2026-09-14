@@ -82,3 +82,7 @@ Aviso de cookies da aplicação: apenas necessários para autenticação, sem an
 A rota `/novidades` apresenta as publicações Instagram fornecidas pela Geometral (`Daq2DozuRsA`, `DakfvofO9eh` e `DdG7-j0Aw21`), com ligação no menu e rodapé partilhados. O conteúdo externo carrega automaticamente ao abrir Novidades. O script oficial do Instagram é partilhado pelas três publicações; as thumbnails aparecem enquanto carrega. Existe sempre um link direto, mesmo se o Instagram bloquear o embed. Não há sincronização automática do perfil: novas publicações devem ser adicionadas no código. Não foram copiadas imagens nem inventadas legendas ou datas.
 
 A identidade usa a logomarca completa fornecida pelo proprietário em `public/images/brand/geometral-logo.png`, com canal alfa transparente. O componente Brand partilha a mesma imagem entre o cabeçalho, rodapé e área da equipa/pedidos. No rodapé escuro, uma superfície clara mantém o contraste do azul original.
+
+## Navegação mobile
+
+O cabeçalho usa um disclosure HTML nativo (`details`/`summary`) até 1000 px, utilizável antes da hidratação. Links do cabeçalho e rodapé são âncoras HTML para preservar fragmentos entre páginas sem depender do router Vinext. Escape fecha e devolve foco ao summary; selecionar um destino fecha o menu. O painel tem scroll próprio para ecrãs baixos e fica acima do aviso de cookies. Build/lint validados; teste interativo indisponível por erro do runtime de navegador (`failed to write kernel assets`).
