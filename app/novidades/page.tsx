@@ -25,7 +25,7 @@ export default function Novidades() {
         </div>
         <div className="news-posts">
           <InstagramPost permalink="https://www.instagram.com/reel/Daq2DozuRsA/" thumbnail="/images/novidades/Daq2DozuRsA.png" />
-          <InstagramPost permalink="https://www.instagram.com/reel/DakfvofO9eh/" />
+          <InstagramPost permalink="https://www.instagram.com/reel/DakfvofO9eh/" thumbnail="/images/novidades/DakfvofO9eh.png" thumbnailWidth={311} thumbnailHeight={521} />
           <InstagramPost permalink="https://www.instagram.com/reel/DdG7-j0Aw21/" />
         </div>
       </article>
