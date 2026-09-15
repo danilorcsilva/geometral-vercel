@@ -1,0 +1,21 @@
+/* Keep material controls with the simulator in every production bundle. */
+.room-studio .room-editor{align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr)}
+.room-studio .room-editor>*{min-width:0}
+.room-studio .room-scene-column{position:sticky;top:110px}
+.room-studio .room-palette{padding:24px}
+.room-featured{margin:0 0 26px;padding:0 0 24px;border-bottom:1px solid #d5dfe6}
+.room-featured-heading{margin-bottom:16px}
+.room-featured-heading p:last-child{font-size:14px;line-height:1.5;color:#526574;margin-top:8px}
+.room-effects{display:grid;gap:12px}
+.room-effect{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:stretch;width:100%;padding:0;border:2px solid #d5dfe6;background:#f8fafb;border-radius:8px;text-align:left;overflow:hidden;cursor:pointer;color:#183b56;font:inherit;transition:border-color .15s,background .15s}
+.room-effect:hover{border-color:#7f99aa;background:#edf3f7}
+.room-effect[aria-pressed=true]{border-color:#183b56;background:#eaf1f5;box-shadow:0 0 0 2px #efb837}
+.room-effect canvas{display:block;width:96px;height:100%;min-height:152px;object-fit:cover}
+.room-effect-copy{display:flex;min-width:0;flex-direction:column;gap:8px;padding:14px}
+.room-effect-copy strong{font-size:17px;line-height:1.3;font-weight:650}
+.room-effect-copy>span{font-size:14px;line-height:1.5;color:#526574}
+.room-effect-copy small{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;line-height:1.4;font-weight:600;margin-top:auto}
+.room-colour-heading{padding-top:0}.room-choice-swatch{overflow:hidden}.room-choice-swatch canvas{height:100%;width:100%;object-fit:cover}
+.room-studio .room-palette .button{min-height:48px;white-space:normal;text-align:center}
+@media(max-width:1050px){.room-studio .room-editor{grid-template-columns:minmax(0,1fr)}.room-studio .room-scene-column{position:static}.room-effects{grid-template-columns:repeat(2,minmax(0,1fr))}.room-effect{grid-template-columns:80px minmax(0,1fr)}.room-effect canvas{width:80px}.room-studio .room-swatches{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:600px){.room-studio .room-palette{padding:20px}.room-effects{grid-template-columns:1fr}.room-effect{grid-template-columns:88px minmax(0,1fr)}.room-effect canvas{width:88px;min-height:144px}.room-effect-copy{padding:12px}.room-studio .room-swatches{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}.room-studio .room-swatches small{font-size:13px}.room-studio .room-families button{min-height:44px}.room-featured{margin-bottom:22px}.room-studio .room-caption{flex-wrap:wrap}.room-studio .room-caption>span{max-width:100%}.room-studio .room-tabs button{min-height:48px}}
