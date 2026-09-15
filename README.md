@@ -1,6 +1,6 @@
 # Geometral — Vercel + Neon
 
-Site português de pintura e acabamentos. Next.js App Router, React, PostgreSQL Neon e Vercel Blob privado. Preserva a identidade visual, as secções, o simulador de 432 combinações e as três publicações Instagram do Sites.
+Site português de pintura e acabamentos. Next.js App Router, React, PostgreSQL Neon e Vercel Blob privado. Preserva a identidade visual, as secções, o simulador de 672 combinações e as três publicações Instagram do Sites.
 
 ## Desenvolvimento
 
@@ -45,3 +45,7 @@ GitHub privado danilorcsilva/geometral-vercel. Vercel geometral-vercel, branch d
 O Site original permanece independente e não foi modificado pela migração. Fonte inicial: 6a74ea81adaf2572492d7e85d21d4b9a3281f6e4. Em 14/09/2026, consultas ao D1 original confirmaram enquiries=0 e staff=0; não havia pedidos/contas para importar. Objetos R2 sem referência a pedidos não foram transferidos.
 
 Não alterar DNS de geometral.pt sem instrução explícita. As variáveis .env*, chaves e tokens nunca entram no Git.
+
+## Texturas do simulador
+
+32 cores e sete acabamentos, com limewash e velatura com esponja em destaque. As amostras e as paredes partilham a mesma renderização; a seleção acompanha o pedido privado. O identificador `cal` mantém compatibilidade com escolhas anteriores.

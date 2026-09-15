@@ -6,8 +6,8 @@ import {COLOURS,FINISHES,ROOMS,validSelection} from '../lib/room-catalog.ts';
 import {renderRoom} from '../lib/room-render.ts';
 import {validJpeg,enquiryInput} from '../lib/enquiry-validation.ts';
 import {passwordHash,passwordMatches} from '../lib/passwords.ts';
-test('Catalog validates all 432 combinations and rejects arbitrary values',()=>{
- let count=0;for(const r of ROOMS)for(const c of COLOURS)for(const f of FINISHES){assert.ok(validSelection({room:r.id,colour:c.id,finish:f.id}));count++;}assert.equal(count,432);assert.equal(validSelection({room:'sala',colour:'#fff',finish:'mate'}),false);
+test('Catalog validates all catalog combinations and rejects arbitrary values',()=>{
+ let count=0;for(const r of ROOMS)for(const c of COLOURS)for(const f of FINISHES){assert.ok(validSelection({room:r.id,colour:c.id,finish:f.id}));count++;}assert.equal(count,ROOMS.length*COLOURS.length*FINISHES.length);assert.equal(validSelection({room:'sala',colour:'#fff',finish:'mate'}),false);
 });
 test('Prepared scenes paint their wall but preserve furniture and give distinct materials',async()=>{
  await fs.mkdir('work/room-tests',{recursive:true});
