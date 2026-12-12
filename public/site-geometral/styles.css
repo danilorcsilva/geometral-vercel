@@ -1,0 +1,344 @@
+
+  :root{
+    --navy:#0d3055; --navy2:#143b63; --navy3:#1a4978;
+    --gold:#a97824; --gold-brand:#b8812e; --gold2:#d9a441; --gold-soft:#f3e7cf;
+    --paper:#f7f5f0; --paper2:#f0eadd; --card:#fffdf8;
+    --ink:#16283a; --muted:#43596b; --line:#e0d5bd;
+    --radius:18px;
+    --shadow:0 18px 44px rgba(13,48,85,.16);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  h1,h2,h3,.display{font-family:"Oswald","Archivo",sans-serif; text-transform:uppercase; line-height:1.05; letter-spacing:.01em; margin:0}
+  .wrap{width:min(1180px,100% - 40px); margin-inline:auto}
+  .gold{color:var(--gold)}
+  .eyebrow{display:flex; align-items:center; gap:13px; font-size:.82rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin:0 0 14px}
+  .eyebrow::before{content:""; width:36px; height:2px; background:var(--gold-brand); flex:none}
+  .hero .eyebrow,.school .eyebrow{color:var(--gold2)}
+  .hero .eyebrow::before,.school .eyebrow::before{background:var(--gold2)}
+  .lead{font-size:1.14rem; color:var(--muted); max-width:42rem}
+  section{scroll-margin-top:92px}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:#f7f6f4; color:var(--navy);
+    border-bottom:3px solid var(--gold-brand);
+    box-shadow:0 6px 24px rgba(13,48,85,.10);
+  }
+  .nav-in{display:flex; align-items:center; gap:18px; padding:10px 0}
+  .brand{display:flex; align-items:center; text-decoration:none; min-height:44px; margin-right:auto; min-width:0}
+  .brand-logo{height:52px; width:auto}
+  /* Logomarca do cabeçalho: GEOMETRAL / ACABAMENTOS School — o School verde
+     manuscrito ao lado de ACABAMENTOS, sem "&", recomposto com a altura-x
+     do manuscrito igual à altura das maiúsculas de ACABAMENTOS e a mesma
+     linha de base, para ler no mesmo tamanho e altura. */
+  header .brand-logo{height:64px; width:auto; max-width:100%}
+  footer .brand-logo{height:60px}
+  nav.links{display:flex; gap:4px; align-items:center}
+  nav.links a{
+    text-decoration:none; font-weight:600; font-size:.95rem; padding:10px 13px; border-radius:10px; min-height:44px;
+    display:inline-flex; align-items:center;
+  }
+  nav.links a:hover{background:rgba(13,48,85,.08)}
+  nav.links a.school-link{color:var(--gold)}
+  .nav-cta{
+    background:var(--gold-brand); color:#fff !important; font-weight:700 !important;
+  }
+  .nav-cta:hover{background:var(--gold) !important}
+  .burger{
+    display:none; background:none; border:1.5px solid rgba(13,48,85,.40); color:var(--navy);
+    border-radius:10px; width:46px; height:46px; font-size:1.3rem; cursor:pointer;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--navy); color:#fff; overflow:hidden; position:relative}
+  .hero::after{
+    content:""; position:absolute; inset:auto -10% -55% auto; width:560px; height:560px; border-radius:50%;
+    background:radial-gradient(circle,rgba(217,164,65,.22),transparent 65%); pointer-events:none;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:48px; align-items:center; padding:64px 0 72px; position:relative; z-index:1}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem); font-weight:700}
+  .hero h1 .gold{color:var(--gold2)}
+  .hero p.lead{color:#d6e3ef; margin:22px 0 0}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:26px; font-size:.95rem; color:#d6e3ef}
+  .hero-meta b{color:#fff}
+  .hero-photo{border-radius:22px; overflow:hidden; box-shadow:var(--shadow); border:1px solid rgba(255,255,255,.18)}
+  /* Foto inteira, sem corte: altura natural da imagem */
+  .hero-photo img{width:100%; height:auto; object-fit:contain}
+  .paths{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:34px}
+  .path{
+    text-decoration:none; border-radius:var(--radius); padding:20px 22px; display:block;
+    transition:transform .18s ease, background .18s ease;
+  }
+  .path:hover{transform:translateY(-3px)}
+  .path .p-k{font-size:.78rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; opacity:.85}
+  .path .p-t{font-family:"Oswald",sans-serif; font-size:1.45rem; font-weight:600; text-transform:uppercase; line-height:1.12; margin:6px 0 6px}
+  .path .p-d{font-size:.95rem; line-height:1.45; display:block}
+  .path .p-go{font-weight:700; margin-top:12px; display:block}
+  .path-client{background:#fff; color:var(--navy)}
+  .path-client .p-k{color:var(--gold)}
+  .path-client .p-d{color:var(--muted)}
+  .path-school{background:linear-gradient(140deg,var(--gold2),var(--gold)); color:var(--navy)}
+  .path-school .p-d{color:#3d2c0d}
+
+  /* ---------- Trust strip ---------- */
+  .strip{background:var(--paper2); border-bottom:1px solid var(--line)}
+  .strip-in{display:flex; flex-wrap:wrap; gap:14px 44px; padding:20px 0; justify-content:space-between}
+  .stat b{font-family:"Oswald",sans-serif; font-size:1.6rem; color:var(--navy); display:block; line-height:1.1}
+  .stat span{font-size:.88rem; color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  .section{padding:78px 0}
+  .section h2{font-size:clamp(2rem,4.4vw,3.1rem); font-weight:700; color:var(--navy)}
+  .section-head{max-width:46rem; margin-bottom:38px}
+  .section-head .lead{margin-top:16px}
+
+  /* Services tabs */
+  .tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px}
+  .tab{
+    border:2px solid var(--navy); background:transparent; color:var(--navy); cursor:pointer;
+    font-family:"Oswald",sans-serif; text-transform:uppercase; font-weight:600; letter-spacing:.06em;
+    font-size:1.05rem; padding:12px 24px; border-radius:999px; min-height:52px;
+  }
+  .tab[aria-selected="true"]{background:var(--navy); color:#fff; border-color:var(--navy)}
+  .tab:hover{border-color:var(--gold)}
+  .panel{
+    background:var(--card); border:1px solid var(--line); border-radius:24px; overflow:hidden;
+    display:grid; grid-template-columns:minmax(300px,430px) 1fr; box-shadow:var(--shadow);
+  }
+  .panel[hidden]{display:none}
+  /* Foto inteira, sem corte e sem vazios: a moldura segue a proporção da
+     foto (largura da coluna x altura natural), sem teto de altura que
+     crie barras azul-marinho dos lados. */
+  .panel .ph{
+    margin:0; background:var(--navy); display:flex; flex-direction:column; justify-content:center;
+  }
+  .panel .ph img{
+    width:100%; height:auto; background:var(--navy);
+  }
+  /* Barramento (640x1136, vertical): coluna mais estreita para a foto
+     encher a moldura de margem a margem. */
+  #panel-barramento{grid-template-columns:minmax(300px,362px) 1fr}
+  .panel .ph figcaption{
+    color:#d6e3ef; font-size:.88rem; line-height:1.45; padding:12px 18px 14px;
+    border-top:2px solid var(--gold-brand);
+  }
+  .panel .ph figcaption b{color:#fff}
+  /* Dois exemplos lado a lado (velatura + efeito linho), inteiros, sem corte */
+  .panel .ph-duo{display:grid; align-content:center; grid-template-columns:1fr 1fr; gap:2px; background:var(--navy)}
+  .ph-duo figure{margin:0; display:flex; flex-direction:column}
+  .panel .ph-duo img{width:100%; height:auto; max-height:none; object-fit:contain; background:var(--navy)}
+  .ph-duo figcaption{color:#d6e3ef; font-size:.85rem; line-height:1.45; padding:11px 14px 13px; border-top:2px solid var(--gold-brand)}
+  .ph-duo figcaption b{color:#fff; display:block}
+  .panel .pb{padding:38px 40px 40px; align-self:center}
+  .panel h3{font-size:2rem; color:var(--navy)}
+  .panel .tagline{color:var(--gold); font-weight:700; margin:8px 0 14px}
+  .panel p{color:var(--muted); margin:0 0 18px}
+  .incl{list-style:none; margin:0 0 22px; padding:0; display:grid; gap:9px}
+  .incl li{padding-left:30px; position:relative}
+  .incl li::before{
+    content:"✓"; position:absolute; left:0; top:1px; width:21px; height:21px; border-radius:50%;
+    background:var(--gold-soft); color:var(--gold); font-size:.8rem; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ideal{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:.96rem; margin-bottom:24px}
+  .ideal b{color:var(--navy)}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none; cursor:pointer; border:none;
+    background:var(--gold-brand); color:#fff; font-weight:700; padding:14px 26px; border-radius:999px; min-height:52px;
+    font-size:1rem; transition:background .18s ease, transform .18s ease;
+  }
+  .btn:hover{background:var(--gold); transform:translateY(-2px)}
+  .btn-navy{background:var(--navy); color:#fff}
+  .btn-navy:hover{background:var(--navy3)}
+  .btn-ghost{background:transparent; color:var(--navy); border:2px solid var(--navy)}
+  .btn-ghost:hover{background:var(--navy); color:#fff}
+
+  /* Process */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:54px}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px}
+  .step .n{font-family:"Oswald",sans-serif; font-size:2rem; font-weight:700; color:var(--gold); line-height:1}
+  .step h3{font-size:1.12rem; color:var(--navy); margin:12px 0 8px}
+  .step p{margin:0; color:var(--muted); font-size:.96rem}
+
+  /* ---------- School ---------- */
+  .school{background:var(--navy); color:#fff}
+  .school h2{color:#fff}
+  .school .lead{color:#d6e3ef}
+  .school-head{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; margin-bottom:44px}
+  .school-logo{background:#fff; border-radius:18px; padding:16px 24px; width:fit-content; max-width:100%; margin-bottom:28px; box-shadow:0 14px 34px rgba(0,0,0,.25)}
+  .school-logo img{height:104px; width:auto; max-width:100%}
+  .school-photos{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .school-photo{border-radius:22px; overflow:hidden; border:1px solid rgba(255,255,255,.18); margin:0; background:var(--navy2); display:flex; flex-direction:column}
+  /* Moldura 9/16 igual para as duas fotos, a encher de margem a margem
+     (cover): as fotos já são 9/16, por isso não há vazios azul-marinho
+     nem corte visível. Legendas alinhadas em baixo. */
+  .school-photo img{width:100%; height:auto; object-fit:cover; aspect-ratio:9/16; background:var(--navy2)}
+  .school-photo figcaption{font-size:.85rem; color:#b9cddd; padding:10px 14px 12px; margin-top:auto}
+  .offers{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; max-width:920px}
+  .offer{
+    background:var(--navy2); border:1px solid rgba(255,255,255,.14); border-radius:22px; padding:30px 28px;
+    display:flex; flex-direction:column;
+  }
+  .offer.featured{border-color:var(--gold); background:linear-gradient(165deg,var(--navy3),var(--navy2))}
+  .offer .o-k{font-size:.78rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--gold2)}
+  .offer h3{font-size:1.65rem; margin:10px 0 12px}
+  .offer .o-badge{
+    display:inline-block; align-self:flex-start; border:1.5px solid var(--gold2); color:var(--gold2);
+    border-radius:999px; padding:6px 14px; font-size:.85rem; font-weight:700; margin:0 0 16px;
+  }
+  .offer p{color:#d6e3ef; margin:0 0 18px; font-size:.98rem}
+  .offer ul{list-style:none; margin:0 0 26px; padding:0; display:grid; gap:9px; font-size:.96rem}
+  .offer li{padding-left:26px; position:relative; color:#e6edf3}
+  .offer li::before{content:"—"; position:absolute; left:0; color:var(--gold2); font-weight:800}
+  .offer .btn{margin-top:auto; align-self:flex-start}
+  .school-note{margin-top:26px; color:#b9cddd; font-size:.95rem}
+  .school-note a{color:var(--gold2); font-weight:700; padding:6px 2px; display:inline-block}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:52px; align-items:center}
+  /* Foto do evento na largura total da fonte (mãos inteiras nas margens),
+     cortada pela cintura para ler larga em vez de faixa estreita. */
+  .about-photo{border-radius:22px; overflow:hidden; box-shadow:var(--shadow); width:100%; max-width:400px; justify-self:center}
+  .about-photo img{width:100%; height:auto}
+  .about-grid p{color:var(--muted)}
+  .quote{
+    font-family:"Oswald",sans-serif; text-transform:uppercase; font-size:1.7rem; line-height:1.2;
+    color:var(--navy); border-top:3px solid var(--gold); padding-top:20px; margin-top:28px;
+  }
+  .quote span{color:var(--gold)}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:52rem}
+  details{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; margin-bottom:12px; overflow:hidden;
+  }
+  summary{
+    cursor:pointer; font-weight:700; color:var(--navy); padding:19px 24px; list-style:none;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:56px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-size:1.5rem; color:var(--gold); font-weight:600; flex:none}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 24px 22px; color:var(--muted); margin:0}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--paper2); border-top:1px solid var(--line)}
+  .contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:52px; align-items:start}
+  .contact-card{background:var(--navy); color:#fff; border-radius:22px; padding:32px 30px}
+  .contact-card h3{font-size:1.5rem; margin-bottom:14px}
+  .contact-card p{color:#d6e3ef; margin:0 0 20px}
+  .contact-card a.ig{
+    display:flex; justify-content:space-between; align-items:center; gap:14px; text-decoration:none;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:14px;
+    padding:15px 18px; margin-bottom:12px; min-height:56px; font-weight:600;
+  }
+  .contact-card a.ig:hover{border-color:var(--gold)}
+  .contact-card a.ig small{display:block; color:#b9cddd; font-weight:500}
+  .contact-card a.ig .arr{color:var(--gold2); font-size:1.25rem}
+  .area{margin-top:20px; font-size:.95rem; color:#d6e3ef}
+  .area b{color:#fff}
+  form{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:32px 30px; box-shadow:var(--shadow)}
+  form h3{font-size:1.5rem; color:var(--navy); margin-bottom:8px}
+  form .f-sub{color:var(--muted); margin:0 0 24px; font-size:.97rem}
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px}
+  .seg button{
+    border:2px solid var(--line); background:var(--paper); border-radius:14px; padding:14px 12px; cursor:pointer;
+    font-weight:700; color:var(--navy); min-height:56px; line-height:1.3;
+  }
+  .seg button small{display:block; font-weight:500; color:var(--muted); font-size:.85rem}
+  .seg button[aria-pressed="true"]{border-color:var(--gold); background:var(--gold-soft)}
+  label{display:block; font-weight:700; color:var(--navy); font-size:.93rem; margin:0 0 7px}
+  .field{margin-bottom:18px}
+  input[type="text"],select,textarea{
+    width:100%; border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--ink);
+    padding:13px 15px; min-height:52px;
+  }
+  textarea{min-height:110px; resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(192,138,45,.35); border-color:var(--gold)}
+  .form-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:6px}
+
+  .btn-wa{background:#128c7e; color:#fff}
+  .btn-wa:hover{background:#0e7569}
+  .contact-card a.ig.wa{background:rgba(37,211,102,.13); border-color:rgba(37,211,102,.55)}
+  .contact-card a.ig.wa .arr{color:#4be38a}
+  .foot-contacts{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px}
+  .foot-contacts a{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; font-size:.95rem;
+    border:1.5px solid var(--gold-brand); color:var(--navy); background:#fff; border-radius:999px; padding:11px 18px; min-height:48px;
+    max-width:100%; overflow-wrap:anywhere;
+  }
+  .foot-contacts a:hover{border-color:var(--gold); background:var(--gold-soft)}
+  .foot-contacts a.wa{background:#128c7e; border-color:#128c7e; color:#fff}
+  .foot-contacts a.wa:hover{background:#0e7569; border-color:#0e7569}
+
+  /* ---------- Footer ---------- */
+  footer{background:#f7f6f4; color:#2f4760; padding:52px 0 40px; border-top:3px solid var(--gold-brand)}
+  .foot-grid{display:flex; flex-wrap:wrap; gap:28px 60px; justify-content:space-between; align-items:flex-start}
+  footer .brand{margin:0}
+  footer nav{display:flex; flex-wrap:wrap; gap:4px 8px}
+  footer nav a{text-decoration:none; padding:10px 12px; min-height:44px; display:inline-flex; align-items:center; font-weight:600}
+  footer nav a{color:var(--navy)}
+  footer nav a:hover{color:var(--gold)}
+  .foot-base{border-top:1px solid var(--line); margin-top:36px; padding-top:22px;
+    display:flex; flex-wrap:wrap; gap:8px 30px; justify-content:space-between; font-size:.92rem}
+  .foot-base .slogan{font-family:"Oswald",sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--gold)}
+
+  @media (max-width:960px){
+    .hero-grid,.school-head,.about-grid,.contact-grid{grid-template-columns:1fr; gap:34px}
+    .panel,#panel-barramento{grid-template-columns:1fr}
+    .offers{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .about-photo{max-width:360px}
+  }
+  @media (max-width:900px){
+    header .brand-logo{height:auto; max-height:56px; width:auto; max-width:calc(100vw - 124px)}
+    .burger{display:block; flex:none}
+    nav.links{
+      display:none; position:absolute; top:100%; left:0; right:0; background:#f7f6f4;
+      flex-direction:column; align-items:stretch; padding:12px 20px 20px; border-bottom:3px solid var(--gold-brand);
+      box-shadow:0 18px 30px rgba(13,48,85,.16);
+    }
+    nav.links.open{display:flex}
+    nav.links a{padding:14px 12px}
+  }
+  @media (max-width:720px){
+    body{font-size:16px}
+    .brand-logo{height:42px}
+    footer .brand-logo{height:50px}
+    .school-logo{padding:12px 18px}
+    .school-logo img{height:84px}
+    .paths{grid-template-columns:1fr}
+    .section{padding:56px 0}
+    .panel .pb{padding:28px 24px 32px}
+    form,.contact-card{padding:26px 22px}
+    .strip-in{gap:16px 28px}
+  }
+  @media (max-width:460px){
+    .steps{grid-template-columns:1fr}
+    .seg{grid-template-columns:1fr}
+    .tab{padding:11px 18px; font-size:.98rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+
+/* Keyboard access and narrow screens, without changing the supplied design. */
+:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+.skip-link{position:fixed;top:-100px;left:16px;z-index:100;padding:12px 20px;background:#fff;color:var(--navy)}.skip-link:focus{top:12px}
+.hero-grid>*,.school-head>*,.contact-grid>*,.about-grid>*{min-width:0}
+nav.links.open{max-height:calc(100dvh - 90px);overflow-y:auto}
+@media(max-width:380px){.wrap{width:calc(100% - 28px)}.school-logo img{height:auto}.foot-contacts a{font-size:.85rem;padding:10px 12px}.panel .pb{padding:24px 18px}}

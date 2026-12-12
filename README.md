@@ -49,3 +49,9 @@ Não alterar DNS de geometral.pt sem instrução explícita. As variáveis .env*
 ## Texturas do simulador
 
 32 cores e sete acabamentos, com limewash e velatura com esponja em destaque. As amostras e as paredes partilham a mesma renderização; a seleção acompanha o pedido privado. O identificador `cal` mantém compatibilidade com escolhas anteriores.
+
+## Nova página principal (12 dezembro 2026)
+
+A raiz `/` serve `public/site-geometral/index.html` através de um rewrite `beforeFiles` do Next.js. É a versão HTML fornecida pelo proprietário, com fotografias, logótipos, tipografia, cores e organização preservados. Os assets base64 foram extraídos para ficheiros locais; CSS e JavaScript estão junto do documento. Alterar estes ficheiros para atualizar esta página, não `app/page.tsx` (implementação anterior conservada).
+
+Os botões preenchem WhatsApp/e-mail; o cliente confirma o envio nessas aplicações. O novo formulário não grava pedidos na base de dados. O simulador existente continua em `/simulador`, com o seu fluxo de pedidos privados. `/admin`, `/equipa`, `/novidades` e as APIs mantêm-se. Conteúdo CMS direcionado às secções da homepage anterior não é inserido automaticamente neste documento; `/novidades` continua ligado ao painel. O domínio geometral.pt não é alterado por esta publicação.
